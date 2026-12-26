@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaSearch } from "react-icons/fa";
+import { FaSearch , FaBars } from "react-icons/fa";
+import { FaXmark } from 'react-icons/fa6';
 
 function HeaderMain({ikonToko,ikonPusat}) {
 
@@ -38,7 +39,7 @@ function HeaderMain({ikonToko,ikonPusat}) {
 
     return (
         <>
-            <section className="hidden border-b border-t-4 border-gray-200 border-t-teal-900 bg-white text-gray-800 md:block">
+            <section className="hidden border-b border-gray-200 bg-white text-gray-800 lg:block">
                 <div className="mx-auto flex h-12 max-w-screen-xl items-center gap-4 px-6 text-sm">
 
                     <Link to="https://www.pokemoncenter.com/?srsltid=AY6E961gvvcA5BeOSxv8XjNRmHNzmkezrCuuskx9HHZBahLubwzr7_cG" 
@@ -78,9 +79,16 @@ function HeaderMain({ikonToko,ikonPusat}) {
                         type="button"
                         onClick={() => setOpen(!open)}
                         aria-expanded={open}
-                        className="ml-auto rounded-lg border border-gray-200 px-4 py-2 lg:hidden"
+                        className="
+                            ml-auto rounded-lg border border-gray-200 px-4 py-2 lg:hidden
+                            active:border active:border-blue-500
+                        "
                     >
-                        Menu
+                        {open ? 
+                            <FaXmark/>
+                            : 
+                            <FaBars/> 
+                        }
                     </button>
 
                     <nav className={`${open ? "block" : "hidden"} w-full lg:block lg:w-auto`}>
