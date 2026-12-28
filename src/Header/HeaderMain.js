@@ -49,7 +49,7 @@ function HeaderMain({ikonToko,ikonPusat}) {
                             hover:text-blue-700 hover:underline active:opacity-80
                         "
                     >
-                        <img src={ikonToko} alt="" className="h-5 w-5" /> Shop Pokemon Center ↗
+                        <img src={ikonToko} alt="" className="h-5 w-5" /> Shop Pokémon Center ↗
                     </Link>
                     
                     <Link to="https://trainer.pokemon.com/" 
@@ -59,7 +59,7 @@ function HeaderMain({ikonToko,ikonPusat}) {
                             hover:text-blue-700 hover:underline active:opacity-80
                         "
                     >
-                        <img src={ikonPusat} alt="" className="h-5 w-5" /> Visit Pokemon Trainer Central
+                        <img src={ikonPusat} alt="" className="h-5 w-5" /> Visit Pokémon Trainer Central
                     </Link>
 
                     <button type="button" className="ml-auto rounded-full bg-gray-100 px-4 py-2 font-semibold hover:bg-gray-200">

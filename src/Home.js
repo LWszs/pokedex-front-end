@@ -1,7 +1,122 @@
+import { useState } from "react";
+import { FaSearch } from "react-icons/fa";
+import PokemonCard from "./Component/PokemonCard";
 
-function Home(){
-    return(
-        <main className="h-[200dvh]">
+function Home() {
+    const [type, setType] = useState("");
+    const [sort, setSort] = useState("lowest");
+    const [text, setText] = useState("");
+    const [open, setOpen] = useState(false);
+
+    const pokemons = [
+    { id: 1,  number: "#0001", name: "Bulbasaur",  types: ["Grass", "Poison"], image: "pokemon/bulbasaur.png" },
+    { id: 2,  number: "#0002", name: "Ivysaur",    types: ["Grass", "Poison"], image: "pokemon/ivysaur.png" },
+    { id: 3,  number: "#0003", name: "Venusaur",   types: ["Grass", "Poison"], image: "pokemon/venusaur.png" },
+    { id: 4,  number: "#0004", name: "Charmander", types: ["Fire"],            image: "pokemon/charmander.png" },
+    { id: 5,  number: "#0005", name: "Charmeleon", types: ["Fire"],            image: "pokemon/charmeleon.png" },
+    { id: 6,  number: "#0006", name: "Charizard",  types: ["Fire", "Flying"],  image: "pokemon/charizard.png" },
+    { id: 7,  number: "#0007", name: "Squirtle",   types: ["Water"],           image: "pokemon/squirtle.png" },
+    { id: 8,  number: "#0008", name: "Wartortle",  types: ["Water"],           image: "pokemon/wartortle.png" },
+    { id: 9,  number: "#0009", name: "Blastoise",  types: ["Water"],           image: "pokemon/blastoise.png" },
+    { id: 10, number: "#0010", name: "Caterpie",   types: ["Bug"],             image: "pokemon/caterpie.png" },
+    { id: 11, number: "#0011", name: "Metapod",    types: ["Bug"],             image: "pokemon/metapod.png" },
+    { id: 12, number: "#0012", name: "Butterfree", types: ["Bug", "Flying"],   image: "pokemon/butterfree.png" },
+    ];
+
+    const renderPokemon = pokemons.map((pokemon) => {
+        return(<PokemonCard id={pokemon.id} name={pokemon.name} image={pokemon.image} types={pokemon.types}/>);
+    })
+
+    return (
+        <main
+            className="mx-auto min-h-screen max-w-7xl bg-white pb-10"
+            style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/bodyWhiteBg.png)` }}
+        >
+
+
+            <header className="px-4 md:px-24 lg:px-48">
+                <h1 className="py-4 text-3xl font-light text-gray-500 mx-auto bg-white">Pokédex</h1>
+            </header>
+
+            <section className="flex flex-wrap gap-8 bg-[#313131] px-4 py-8 text-white md:px-24 lg:px-48">
+
+                <div className="flex-1 basis-72">
+
+                    <label htmlFor="q" className="mb-2 block text-2xl">
+                        Name or Number
+                    </label>
+
+                    <div className="flex gap-3">
+
+                        <input
+                            id="q"
+                            value={text}
+                            onChange={(e) => setText(e.target.value)}
+                            className="
+                                min-w-0 flex-1 rounded 
+                                bg-white p-3 text-black
+                                border-3 border-red-900
+                            "
+                        />
+
+                        <button
+                            className="cursor-pointer rounded bg-[#ee6b2f] px-4 py-2"
+                        >
+                            <FaSearch className="text-white" />
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p className="flex-1 basis-72 self-start rounded bg-[#4dad5b] p-4 text-xl">
+                    Search for a Pokémon by name or using its National Pokédex number.
+                </p>
+            </section>
+
+            <div className="flex flex-col items-center gap-2 bg-[#616161] pt-3 text-white">
+                {open && (
+                    <select aria-label="Tipe" value={type} onChange={(e) => setType(e.target.value)}
+                        className="rounded bg-[#313131] px-3 py-2">
+                        <option value="">Semua tipe</option>
+                    </select>
+                )}
+                <button onClick={() => setOpen(!open)} className="cursor-pointer py-2">
+                    {open ? "Tutup pencarian lanjutan ▲" : "Buka pencarian lanjutan ▼"}
+                </button>
+            </div>
+
+            <section className="mx-auto w-full max-w-4xl bg-white px-4">
+                <div className="flex flex-wrap justify-between gap-4 py-8">
+                    <button className="w-full max-w-sm cursor-pointer rounded bg-[#30a7d7] hover:bg-[#2590ba] py-3 text-white font-semibold">
+                        ↻ Surprise Me!
+                    </button>
+                    <label className="flex items-center gap-3">
+                        <span className="text-gray-400 text-xl">Sort By</span>
+                        <select 
+                            value={sort} 
+                            onChange={(e) => setSort(e.target.value)} 
+                            className="rounded bg-[#313131] px-3 py-2 text-white"
+                        >
+
+                            <option value="lowest">Lowest Number (First)</option>
+                            <option value="highest">Highest Number (First)</option>
+                            <option value="az">A-Z</option>
+                            <option value="za">Z-A</option>
+
+                        </select>
+                    </label>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    {renderPokemon}
+                </div>
+
+                <button className="mx-auto mt-8 block cursor-pointer rounded bg-[#30a7d7] hover:bg-[#2590ba] px-4 py-2 text-white">
+                    Load More Pokémon
+                </button>
+
+            </section>
 
         </main>
     );
