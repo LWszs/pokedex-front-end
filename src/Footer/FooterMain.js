@@ -234,8 +234,9 @@ function FooterMain({badge, onSelectRegion }) {
                 </div>
             </section>
 
-            <section
+            <div
                 className="group relative z-10 flex justify-center py-3 cursor-pointer [clip-path:inset(-100px_0_0_0)]"
+                onClick={toTop}
                 style={{
                     background: `url(${process.env.PUBLIC_URL}/footerBg.png) center top / cover no-repeat`,
                 }}
@@ -251,26 +252,22 @@ function FooterMain({badge, onSelectRegion }) {
                     className="pointer-events-none absolute left-1/2 -ml-[305px] -top-3 hidden w-44 transition-transform duration-500 ease-out group-hover:-translate-y-7 sm:block"
                 />
 
-                <button
-                    type="button"
-                    onClick={toTop}
-                    className={`relative z-10 flex flex-col items-center ${focus}`}
-                >
+                <p className={`relative z-10 flex flex-col items-center ${focus}`}>
                     <span
-                    aria-hidden="true"
-                    className="text-2xl leading-none transition-transform duration-300 group-hover:-translate-y-1.5"
+                        aria-hidden="true"
+                        className="text-2xl leading-none transition-transform duration-300 group-hover:-translate-y-1.5"
                     >
-                    ↑
+                        ↑
                     </span>
                     <span>Back to top</span>
-                </button>
+                </p>
 
                 <img
                     src={`${process.env.PUBLIC_URL}/footerKanan.png`}
                     alt=""
                     className="pointer-events-none absolute left-1/2 ml-[140px] -top-1 hidden w-11 transition-transform duration-500 ease-out group-hover:-translate-y-7 sm:block"
                 />
-            </section>
+            </div>
 
             <section className="flex flex-col items-center gap-4 bg-[#202120] px-6 py-4 text-center text-xs text-white sm:flex-row sm:justify-between">
                 <nav aria-label="Legal" className="flex flex-wrap justify-center gap-6">
