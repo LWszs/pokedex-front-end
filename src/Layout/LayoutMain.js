@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import HeaderMain from "../Header/HeaderMain";
+import FooterMain from "../Footer/FooterMain"
 
 function LayoutMain() {
     return (
@@ -13,6 +14,9 @@ function LayoutMain() {
             >
                 <Outlet />
             </div>
+
+            <FooterMain/>
+
         </div>
     );
 }
