@@ -6,14 +6,14 @@ import { FaXmark } from 'react-icons/fa6';
 function HeaderMain({ikonToko,ikonPusat}) {
 
     const MENU = [
-        "Ensiklopedia",
-        "Game & Aplikasi",
-        "Kartu Koleksi",
+        "Pokédex",
+        "Video Games & Apps",
+        "Trading Card Game",
         "Merchandise",
-        "Acara",
-        "Animasi",
-        "Berita",
-        "Panduan & Strategi",
+        "Play! Pokémon Events",
+        "Animation",
+        "News",
+        "Features & Strategy",
     ];
 
     const [active, setActive] = useState(MENU[0]);
