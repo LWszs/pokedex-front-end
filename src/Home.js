@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import PokemonCard from "./Component/PokemonCard";
+import AdvancedSearch, { matchAdvanced, EMPTY_FILTER } from "./Component/AdvancedSearch";
 
 /* Animasi hover: naik sedikit lalu balik lagi (tanpa forwards).
    Yang di-hover pembungkusnya, yang bergerak isinya, supaya tidak gemetar. */
@@ -19,7 +20,7 @@ const hoverStyle = `
 
 function Home() {
     /* State */
-    const [type, setType] = useState("");
+    const [filter, setFilter] = useState(EMPTY_FILTER); // pilihan Advanced Search
     const [sort, setSort] = useState("lowest");
     const [text, setText] = useState("");
     const [query, setQuery] = useState("");       // kata yang sedang dicari
@@ -77,6 +78,7 @@ function Home() {
     };
 
     const filtered = pokemons.filter((pokemon) => {
+        if (!matchAdvanced(pokemon, filter)) return false;
         if (query === "") return true;
 
         const angka = query.replace("#", "");
@@ -191,16 +193,21 @@ function Home() {
                 </p>
             </section>
 
-            <div className="flex flex-col items-center gap-2 bg-[#616161] pt-3 text-white">
-                {open && (
-                    <select aria-label="Tipe" value={type} onChange={(e) => setType(e.target.value)}
-                        className="rounded bg-[#313131] px-3 py-2">
-                        <option value="">Semua tipe</option>
-                    </select>
-                )}
-                <button onClick={() => setOpen(!open)} className="cursor-pointer py-2">
-                    {open ? "Tutup pencarian lanjutan ▲" : "Buka pencarian lanjutan ▼"}
-                </button>
+            <div className="bg-[#616161] text-white">
+                {/* disembunyikan, bukan dihapus, supaya pilihan tidak hilang */}
+                <div className={open ? "" : "hidden"}>
+                    <AdvancedSearch onSearch={setFilter} onReset={() => setFilter(EMPTY_FILTER)} />
+                </div>
+                <div className="flex justify-center pt-2">
+                    <button
+                        type="button"
+                        onClick={() => setOpen(!open)}
+                        aria-expanded={open}
+                        className="w-full max-w-md cursor-pointer rounded-t-2xl bg-[#313131] py-2"
+                    >
+                        {open ? "Hide Advanced Search ▲" : "Show Advanced Search ▼"}
+                    </button>
+                </div>
             </div>
 
             <section className="mx-auto w-full max-w-4xl bg-white px-4">
@@ -235,7 +242,7 @@ function Home() {
 
                 {sorted.length === 0 && (
                     <p className="py-8 text-center text-gray-500">
-                        Pokémon tidak ditemukan. Coba nama atau nomor lain.
+                        Pokémon tidak ditemukan. Coba ubah pencarian atau filter.
                     </p>
                 )}
 
