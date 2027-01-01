@@ -2,11 +2,16 @@ import { Link } from "react-router-dom";
 import { FaGlobe } from "react-icons/fa6";
 import { LuExternalLink } from "react-icons/lu";
 import { HiArrowRight } from "react-icons/hi2";
+import { useState } from "react";
+import LeaveWebsite from "../Component/LeaveWebsite";
 
-function FooterMain({badge, onSelectRegion }) {
+function FooterMain({ onSelectRegion }) {
 
     /* Style */
     const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500";
+
+    /* State */
+    const [pendingItem, setPendingItem] = useState(null);
 
     /* Array of object */
     const links = [
@@ -132,15 +137,14 @@ function FooterMain({badge, onSelectRegion }) {
             <button
                 key={item.id}
                 type="button"
-                onClick={() => {
-                    // panggil fungsi/state untuk memunculkan modal "Leave Pokemon.com?"
-                }}
+                onClick={() => setPendingItem(item)}
                 className={`hover:text-blue-500 hover:underline hover:decoration-blue-500 transition-colors duration-200 ${focus}`}
             >
-                {item.label} <LuExternalLink className="inline"/>
+                {item.label} <LuExternalLink className="inline" />
             </button>
         );
     });
+
 
     const renderLegal = legal.map((item) => {
         return(
@@ -222,6 +226,14 @@ function FooterMain({badge, onSelectRegion }) {
 
                     <nav aria-label="Perusahaan" className="flex flex-col items-center gap-3.5 lg:col-start-1 lg:row-start-1 lg:items-start">
                         {renderLink}
+                        <LeaveWebsite
+                            open={pendingItem !== null}
+                            onCancel={() => setPendingItem(null)}
+                            onContinue={() => {
+                                window.open(pendingItem.url, "_blank", "noopener,noreferrer");
+                                setPendingItem(null);
+                            }}
+                        />
                     </nav>
 
                     <div className="lg:col-start-3 lg:row-start-1 lg:justify-self-end hover:opacity-40 cursor-pointer">
